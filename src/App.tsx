@@ -9,6 +9,8 @@ import Learning from './pages/Learning';
 import Games from './pages/Games';
 import Profile from './pages/Profile';
 import Profiles from './pages/Profiles';
+import Coloring from './pages/Coloring';
+import Stickers from './pages/Stickers';
 
 /* Core CSS required for Ionic components to work properly */
 import '@ionic/react/css/core.css';
@@ -58,6 +60,12 @@ const App: React.FC = () => {
           </Route>
           <Route exact path="/games">
             <Games />
+          </Route>
+          <Route exact path="/coloring">
+            <Coloring />
+          </Route>
+          <Route exact path="/stickers">
+            <Stickers />
           </Route>
           <Route exact path="/profile">
             <Profile />
