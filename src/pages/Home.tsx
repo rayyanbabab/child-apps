@@ -30,6 +30,7 @@ interface UserProfile {
 
 interface IslandData {
   id: string;
+  islandNumber: string;
   title: string;
   badge: string;
   badgeColor: string;
@@ -46,6 +47,7 @@ interface IslandData {
 const islands: IslandData[] = [
   {
     id: 'letters',
+    islandNumber: 'PULAU 1',
     title: 'Pulau Huruf A - Z',
     badge: 'BELAJAR HURUF',
     badgeColor: '#F57C00',
@@ -59,6 +61,7 @@ const islands: IslandData[] = [
   },
   {
     id: 'numbers',
+    islandNumber: 'PULAU 2',
     title: 'Taman Angka Ceria',
     badge: 'MATEMATIKA',
     badgeColor: '#1976D2',
@@ -72,6 +75,7 @@ const islands: IslandData[] = [
   },
   {
     id: 'fruits',
+    islandNumber: 'PULAU 3',
     title: 'Pulau Buah Segar',
     badge: 'PENGETAHUAN',
     badgeColor: '#388E3C',
@@ -86,6 +90,7 @@ const islands: IslandData[] = [
   },
   {
     id: 'animals',
+    islandNumber: 'PULAU 4',
     title: 'Hutan Hewan Ceria',
     badge: 'DUNIA SATWA',
     badgeColor: '#E64A19',
@@ -100,6 +105,7 @@ const islands: IslandData[] = [
   },
   {
     id: 'coloring',
+    islandNumber: 'PULAU 5',
     title: 'Lembah Mewarnai',
     badge: 'KREASI BEBAS ✨',
     badgeColor: '#C2185B',
@@ -113,6 +119,7 @@ const islands: IslandData[] = [
   },
   {
     id: 'games',
+    islandNumber: 'PULAU 6',
     title: 'Karnaval Kartu Pasangan',
     badge: 'MINI GAME SERU ✨',
     badgeColor: '#7B1FA2',
@@ -126,6 +133,7 @@ const islands: IslandData[] = [
   },
   {
     id: 'stickers',
+    islandNumber: 'PULAU 7',
     title: 'Kastil Bintang & Album',
     badge: 'HADIAH SPESIAL ✨',
     badgeColor: '#00796B',
@@ -234,7 +242,7 @@ const Home: React.FC = () => {
         <div className="sky-sparkle sparkle-2">⭐</div>
 
         <div className="home-wrapper">
-          {/* Welcome Banner */}
+          {/* Welcome Adventure Banner */}
           <motion.div
             className="welcome-card-v2"
             initial={{ opacity: 0, y: -20 }}
@@ -244,8 +252,11 @@ const Home: React.FC = () => {
               <span>{user.avatarEmoji}</span>
             </div>
             <div className="welcome-texts">
-              <h1 className="welcome-greeting">Halo, {user.name}! 👋</h1>
-              <p className="welcome-tagline">Pilih pulau petualanganmu hari ini:</p>
+              <div className="welcome-greeting-row">
+                <h1 className="welcome-greeting">Halo, {user.name}! 👋</h1>
+                <span className="welcome-sparkle-pill">⭐ {user.stars} Bintang</span>
+              </div>
+              <p className="welcome-tagline">Pilih salah satu pulau di bawah untuk mulai petualangan seru!</p>
             </div>
           </motion.div>
 
@@ -253,11 +264,14 @@ const Home: React.FC = () => {
           <div className="floating-islands-grid">
             {islands.map((island, index) => {
               const isLocked = Boolean(island.requiredStars && user.stars < island.requiredStars);
+              const lockPct = island.requiredStars 
+                ? Math.min(100, Math.round((user.stars / island.requiredStars) * 100))
+                : 100;
 
               return (
                 <motion.div
                   key={island.id}
-                  className={`floating-island-card ${isLocked ? 'island-locked' : ''}`}
+                  className={`floating-island-card ${isLocked ? 'island-locked' : 'island-unlocked'}`}
                   style={{
                     backgroundColor: island.bgColor,
                     borderColor: island.borderColor
@@ -265,17 +279,21 @@ const Home: React.FC = () => {
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.08 }}
-                  whileHover={!isLocked ? { scale: 1.02, y: -4 } : {}}
+                  whileHover={!isLocked ? { scale: 1.025, y: -5 } : {}}
                   whileTap={!isLocked ? { scale: 0.96 } : {}}
                   onClick={() => handleIslandClick(island)}
                 >
                   <div className="island-card-header">
-                    <span
-                      className="island-badge"
-                      style={{ backgroundColor: island.badgeColor }}
-                    >
-                      {island.badge}
-                    </span>
+                    <div className="island-tags-group">
+                      <span className="island-num-badge">{island.islandNumber}</span>
+                      <span
+                        className="island-badge"
+                        style={{ backgroundColor: island.badgeColor }}
+                      >
+                        {island.badge}
+                      </span>
+                    </div>
+
                     {isLocked ? (
                       <div className="island-lock-chip">
                         <IonIcon icon={lockClosedOutline} />
@@ -293,7 +311,7 @@ const Home: React.FC = () => {
                       className="island-main-icon"
                       style={{ backgroundColor: island.iconBg }}
                     >
-                      <span>{island.iconEmoji}</span>
+                      <span className="floating-emoji">{island.iconEmoji}</span>
                     </div>
 
                     <div className="island-text-group">
@@ -304,13 +322,28 @@ const Home: React.FC = () => {
 
                   <div className="island-card-footer">
                     <div className="island-preview-chips">
+                      <span className="preview-label">Intip:</span>
                       {island.previewEmojis.map((emoji, i) => (
                         <span key={i} className="preview-chip">{emoji}</span>
                       ))}
                     </div>
-                    <div className="island-action-cue">
-                      {isLocked ? 'Terkunci 🔒' : 'Ayo Mulai! ➔'}
-                    </div>
+
+                    {isLocked ? (
+                      <div className="island-lock-progress-box">
+                        <div className="lock-label-row">
+                          <span className="lock-text">Terkunci 🔒</span>
+                          <span className="lock-score">{user.stars}/{island.requiredStars} ⭐</span>
+                        </div>
+                        <div className="lock-progress-bar">
+                          <div className="lock-progress-fill" style={{ width: `${lockPct}%` }} />
+                        </div>
+                      </div>
+                    ) : (
+                      <button type="button" className="island-action-btn">
+                        <span>Ayo Main!</span>
+                        <span className="action-arrow">➔</span>
+                      </button>
+                    )}
                   </div>
                 </motion.div>
               );

@@ -13,6 +13,41 @@ window.matchMedia = window.matchMedia || function() {
   };
 };
 
+const storageMock = (() => {
+  let store: Record<string, string> = {};
+  return {
+    getItem: (key: string) => store[key] || null,
+    setItem: (key: string, value: string) => {
+      store[key] = value.toString();
+    },
+    removeItem: (key: string) => {
+      delete store[key];
+    },
+    clear: () => {
+      store = {};
+    }
+  };
+})();
+
+try {
+  Object.defineProperty(globalThis, 'localStorage', {
+    value: storageMock,
+    writable: true,
+    configurable: true
+  });
+} catch {
+  (globalThis as any).localStorage = storageMock;
+}
+
 if (typeof window !== 'undefined') {
   window.scrollTo = window.scrollTo || function() {};
+  try {
+    Object.defineProperty(window, 'localStorage', {
+      value: storageMock,
+      writable: true,
+      configurable: true
+    });
+  } catch {
+    (window as any).localStorage = storageMock;
+  }
 }
