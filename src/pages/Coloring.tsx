@@ -19,6 +19,8 @@ import {
 } from 'ionicons/icons';
 import { motion } from 'framer-motion';
 import KidNavbar from '../components/KidNavbar';
+import { playPop, playSuccess } from '../utils/soundEffects';
+import { recordMissionProgress } from '../utils/dailyMissions';
 import './Coloring.css';
 
 interface ColorOption {
@@ -350,6 +352,7 @@ const Coloring: React.FC = () => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    playPop();
     saveStateForUndo();
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -376,6 +379,8 @@ const Coloring: React.FC = () => {
     link.href = dataUrl;
     link.click();
 
+    playSuccess();
+    recordMissionProgress(localStorage.getItem('Tadika_currentUser'), 'creative', 1);
     setShowSuccessToast(true);
     setTimeout(() => setShowSuccessToast(false), 2500);
   };

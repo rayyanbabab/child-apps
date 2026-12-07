@@ -17,6 +17,18 @@ import { motion } from 'framer-motion';
 import { ref, onValue } from "firebase/database";
 import { db } from "../firebase";
 import KidNavbar from '../components/KidNavbar';
+import SoundToggle from '../components/SoundToggle';
+import { playPop, playBoing, playWinFanfare, speakText } from '../utils/soundEffects';
+import {
+  getDailyState,
+  claimDailyStamp,
+  claimMissionReward,
+  awardStars,
+  WEEKDAY_LABELS,
+  getTodayWeekdayIndex,
+  DailyMissionState,
+  MissionId
+} from '../utils/dailyMissions';
 import './Home.css';
 
 interface UserProfile {
@@ -144,6 +156,62 @@ const islands: IslandData[] = [
     iconEmoji: '🏰',
     path: '/stickers',
     previewEmojis: ['🏰', '🎁', '🏆']
+  },
+  {
+    id: 'music',
+    islandNumber: 'PULAU 8',
+    title: 'Pulau Musik & Piano',
+    badge: 'MUSIK & LAGU ✨',
+    badgeColor: '#F57F17',
+    desc: 'Main piano pelangi, ikuti lampu lagu & suara hewan lucu',
+    bgColor: '#FFF8E1',
+    borderColor: '#1c1c1c',
+    iconBg: '#FFE082',
+    iconEmoji: '🎹',
+    path: '/music',
+    previewEmojis: ['🎹', '🎵', '🐾']
+  },
+  {
+    id: 'puzzle',
+    islandNumber: 'PULAU 9',
+    title: 'Pulau Puzzle & Bentuk',
+    badge: 'ASAH OTAK ✨',
+    badgeColor: '#5E35B1',
+    desc: 'Cocokkan siluet bentuk & susun potongan puzzle gambar',
+    bgColor: '#EDE7F6',
+    borderColor: '#1c1c1c',
+    iconBg: '#B39DDB',
+    iconEmoji: '🧩',
+    path: '/puzzle',
+    previewEmojis: ['🧩', '🔷', '⭐']
+  },
+  {
+    id: 'colors',
+    islandNumber: 'PULAU 10',
+    title: 'Pulau Warna & Dwi-Bahasa',
+    badge: 'ID + EN ✨',
+    badgeColor: '#00838F',
+    desc: 'Belajar warna & bentuk dalam bahasa Indonesia dan Inggris',
+    bgColor: '#E0F7FA',
+    borderColor: '#1c1c1c',
+    iconBg: '#80DEEA',
+    iconEmoji: '🌈',
+    path: '/colors',
+    previewEmojis: ['🌈', '🔴', '🇬🇧']
+  },
+  {
+    id: 'stories',
+    islandNumber: 'PULAU 11',
+    title: 'Pulau Dongeng Bergambar',
+    badge: 'CERITA SERU ✨',
+    badgeColor: '#D84315',
+    desc: 'Dengarkan dongeng interaktif bersama sahabat hewan Tadika',
+    bgColor: '#FBE9E7',
+    borderColor: '#1c1c1c',
+    iconBg: '#FFAB91',
+    iconEmoji: '📖',
+    path: '/stories',
+    previewEmojis: ['📖', '🦁', '🐼']
   }
 ];
 
@@ -170,6 +238,19 @@ const Home: React.FC = () => {
     };
   });
 
+  const [dailyState, setDailyState] = useState<DailyMissionState>(() =>
+    getDailyState(currentUserId || 'guest')
+  );
+  const [missionToast, setMissionToast] = useState<string>('');
+  const todayWeekdayIdx = getTodayWeekdayIndex();
+
+  useEffect(() => {
+    setDailyState(getDailyState(currentUserId || 'guest'));
+    const onFocus = () => setDailyState(getDailyState(currentUserId || 'guest'));
+    window.addEventListener('focus', onFocus);
+    return () => window.removeEventListener('focus', onFocus);
+  }, [currentUserId]);
+
   useEffect(() => {
     if (!currentUserId) {
       router.push('/profiles', 'root', 'replace');
@@ -187,10 +268,41 @@ const Home: React.FC = () => {
     return () => unsub();
   }, [currentUserId, router]);
 
+  const showQuickToast = (msg: string) => {
+    setMissionToast(msg);
+    window.setTimeout(() => setMissionToast(''), 2600);
+  };
+
+  const handleClaimDailyStamp = async () => {
+    const { state, reward } = claimDailyStamp(currentUserId);
+    setDailyState(state);
+    if (reward > 0) {
+      playWinFanfare();
+      speakText('Hore! Stempel harian berhasil diambil! Kamu dapat tiga bintang!');
+      const updated = await awardStars(currentUserId, user.stars, reward);
+      setUser((prev) => ({ ...prev, stars: updated }));
+      showQuickToast(`🎉 Stempel Hari Ini Diambil! +${reward} ⭐`);
+    }
+  };
+
+  const handleClaimMission = async (missionId: MissionId) => {
+    const { state, reward } = claimMissionReward(currentUserId, missionId);
+    setDailyState(state);
+    if (reward > 0) {
+      playWinFanfare();
+      speakText('Yeay! Misi harian selesai! Lima bintang untukmu!');
+      const updated = await awardStars(currentUserId, user.stars, reward);
+      setUser((prev) => ({ ...prev, stars: updated }));
+      showQuickToast(`⭐ Hadiah Misi Diklaim! +${reward} Bintang!`);
+    }
+  };
+
   const handleIslandClick = (island: IslandData) => {
     if (island.requiredStars && user.stars < island.requiredStars) {
+      playBoing();
       return;
     }
+    playPop();
     router.push(island.path, 'forward');
   };
 
@@ -219,12 +331,16 @@ const Home: React.FC = () => {
               </div>
             </div>
 
-            <div className="header-right">
+            <div className="header-right home-header-right">
+              <SoundToggle showBgm={true} />
               <motion.button
                 type="button"
                 className="quick-gift-btn"
                 whileTap={{ scale: 0.9 }}
-                onClick={() => router.push('/stickers')}
+                onClick={() => {
+                  playPop();
+                  router.push('/stickers');
+                }}
                 aria-label="Album Stiker"
               >
                 <IonIcon icon={giftOutline} />
@@ -260,7 +376,98 @@ const Home: React.FC = () => {
             </div>
           </motion.div>
 
-          {/* 7 Floating World Islands */}
+          {/* Daily Streak & Missions Card */}
+          <motion.div
+            className="daily-mission-card"
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.05 }}
+          >
+            <div className="daily-card-top">
+              <div className="daily-title-group">
+                <span className="daily-title">🎯 Misi Harian & Stempel</span>
+                <span className="streak-pill">🔥 {dailyState.streakCount} Hari</span>
+              </div>
+              <motion.button
+                type="button"
+                className={`daily-stamp-btn ${dailyState.dailyStampClaimed ? 'is-claimed' : ''}`}
+                whileTap={!dailyState.dailyStampClaimed ? { scale: 0.92 } : {}}
+                onClick={handleClaimDailyStamp}
+                disabled={dailyState.dailyStampClaimed}
+              >
+                {dailyState.dailyStampClaimed ? '✅ Sudah Stempel' : '🎁 Stempel (+3 ⭐)'}
+              </motion.button>
+            </div>
+
+            {/* 7-day Stamp Strip */}
+            <div className="weekday-stamps-row">
+              {WEEKDAY_LABELS.map((dayLabel, idx) => {
+                const stamped = dailyState.stampedWeekdays.includes(idx);
+                const isToday = idx === todayWeekdayIdx;
+                return (
+                  <div
+                    key={dayLabel}
+                    className={`weekday-stamp-pill ${stamped ? 'stamped' : ''} ${isToday ? 'today' : ''}`}
+                  >
+                    <span className="weekday-emoji">{stamped ? '⭐' : '⚪'}</span>
+                    <span className="weekday-name">{dayLabel}</span>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* 3 Daily Missions */}
+            <div className="missions-list-grid">
+              {dailyState.missions.map((mission) => {
+                const isReady = mission.progress >= mission.target && !mission.claimed;
+                return (
+                  <div
+                    key={mission.id}
+                    className={`mission-row-item ${mission.claimed ? 'mission-done' : ''}`}
+                    style={{ backgroundColor: mission.bgColor }}
+                  >
+                    <span className="mission-emoji">{mission.emoji}</span>
+                    <div className="mission-info">
+                      <span className="mission-name">{mission.title}</span>
+                      <span className="mission-progress-text">
+                        Progres: {mission.progress}/{mission.target} • Hadiah +{mission.reward} ⭐
+                      </span>
+                    </div>
+                    {mission.claimed ? (
+                      <span className="mission-claimed-badge">✅ Selesai</span>
+                    ) : isReady ? (
+                      <motion.button
+                        type="button"
+                        className="mission-claim-btn"
+                        whileTap={{ scale: 0.92 }}
+                        onClick={() => handleClaimMission(mission.id)}
+                      >
+                        Klaim +{mission.reward} ⭐
+                      </motion.button>
+                    ) : (
+                      <motion.button
+                        type="button"
+                        className="mission-go-btn"
+                        whileTap={{ scale: 0.92 }}
+                        onClick={() => {
+                          playPop();
+                          router.push(mission.path, 'forward');
+                        }}
+                      >
+                        Ayo! ➔
+                      </motion.button>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            {missionToast && (
+              <div className="mission-toast-pill">{missionToast}</div>
+            )}
+          </motion.div>
+
+          {/* 11 Floating World Islands */}
           <div className="floating-islands-grid">
             {islands.map((island, index) => {
               const isLocked = Boolean(island.requiredStars && user.stars < island.requiredStars);

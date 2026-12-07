@@ -8,6 +8,7 @@ import {
   personOutline
 } from 'ionicons/icons';
 import { motion } from 'framer-motion';
+import { playPop } from '../utils/soundEffects';
 import './KidNavbar.css';
 
 export type KidNavTab = 'home' | 'coloring' | 'games' | 'stickers' | 'profile';
@@ -29,6 +30,7 @@ const KidNavbar: React.FC<KidNavbarProps> = ({ activeTab }) => {
 
   const handleNav = (path: string, tab: KidNavTab) => {
     if (tab === activeTab) return;
+    playPop();
     router.push(path, 'root', 'replace');
   };
 

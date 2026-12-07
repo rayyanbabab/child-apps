@@ -22,6 +22,8 @@ import { ref, onValue, update } from "firebase/database";
 import { db } from "../firebase";
 import { motion, AnimatePresence } from 'framer-motion';
 import KidNavbar from '../components/KidNavbar';
+import { playPop, playSuccess, playBoing, playWinFanfare } from '../utils/soundEffects';
+import { recordMissionProgress } from '../utils/dailyMissions';
 import './Games.css';
 
 // Audio Helper
@@ -179,6 +181,7 @@ const Games: React.FC = () => {
     if (flippedIndices.length >= 2) return;
 
     // Flip this card
+    playPop();
     const updatedCards = [...cards];
     updatedCards[index].isFlipped = true;
     setCards(updatedCards);
@@ -194,6 +197,7 @@ const Games: React.FC = () => {
 
       if (firstCard.iconId === secondCard.iconId) {
         // MATCH!
+        playSuccess();
         setTimeout(() => {
           updatedCards[newFlipped[0]].isMatched = true;
           updatedCards[newFlipped[1]].isMatched = true;
@@ -209,6 +213,7 @@ const Games: React.FC = () => {
         }, 500);
       } else {
         // MISMATCH!
+        playBoing();
         setTimeout(() => {
           updatedCards[newFlipped[0]].isFlipped = false;
           updatedCards[newFlipped[1]].isFlipped = false;
@@ -222,6 +227,8 @@ const Games: React.FC = () => {
 
   const handleMemoryWin = async () => {
     setMemoryWon(true);
+    playWinFanfare();
+    recordMissionProgress(currentUserId, 'play', 1);
     speakText('Hore! Kamu hebat sekali!');
 
     // Award +5 stars to Firebase
@@ -276,8 +283,10 @@ const Games: React.FC = () => {
 
     if (correct) {
       setQuizScore((prev) => prev + 1);
+      playSuccess();
       speakText('Benar! Hebat!');
     } else {
+      playBoing();
       speakText('Ayo coba lagi!');
     }
 

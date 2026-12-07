@@ -11,6 +11,10 @@ import Profile from './pages/Profile';
 import Profiles from './pages/Profiles';
 import Coloring from './pages/Coloring';
 import Stickers from './pages/Stickers';
+import Music from './pages/Music';
+import Puzzle from './pages/Puzzle';
+import ColorsShapes from './pages/ColorsShapes';
+import Stories from './pages/Stories';
 
 /* Core CSS required for Ionic components to work properly */
 import '@ionic/react/css/core.css';
@@ -66,6 +70,18 @@ const App: React.FC = () => {
           </Route>
           <Route exact path="/stickers">
             <Stickers />
+          </Route>
+          <Route exact path="/music">
+            <Music />
+          </Route>
+          <Route exact path="/puzzle">
+            <Puzzle />
+          </Route>
+          <Route exact path="/colors">
+            <ColorsShapes />
+          </Route>
+          <Route exact path="/stories">
+            <Stories />
           </Route>
           <Route exact path="/profile">
             <Profile />

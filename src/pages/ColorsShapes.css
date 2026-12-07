@@ -1,0 +1,350 @@
+.cs-content {
+  --background: #fdfcf0 !important;
+  background-color: #fdfcf0 !important;
+}
+
+.cs-page-wrapper {
+  padding: 100px 20px 115px 20px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.cs-header-title {
+  font-size: 18px;
+  font-weight: 900;
+  color: #1c1c1c;
+  margin: 0 0 2px 0;
+  line-height: 1.2;
+}
+
+.cs-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bilingual-toggle-btn {
+  height: 44px;
+  padding: 0 12px;
+  background: #ECEFF1;
+  border: 2.5px solid #1c1c1c;
+  border-radius: 18px;
+  box-shadow: 0 3px 0 #1c1c1c;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 900;
+  color: #1c1c1c;
+  cursor: pointer;
+}
+
+.bilingual-toggle-btn.is-bilingual {
+  background: #B3E5FC;
+}
+
+/* Mode Tabs */
+.cs-mode-tabs {
+  display: flex;
+  background: #ffffff;
+  border: 3px solid #1c1c1c;
+  border-radius: 22px;
+  box-shadow: 0 5px 0 #1c1c1c;
+  padding: 5px;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.cs-tab-btn {
+  flex: 1;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  padding: 11px 8px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #616161;
+  cursor: pointer;
+  outline: none;
+}
+
+.cs-tab-btn.active {
+  background: #FFD54F;
+  color: #1c1c1c;
+  font-weight: 900;
+  border-color: #1c1c1c;
+  box-shadow: 0 3px 0 #1c1c1c;
+}
+
+/* Grid */
+.cs-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+@media (min-width: 680px) {
+  .cs-cards-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.cs-item-card {
+  border: 3.5px solid #1c1c1c;
+  border-radius: 26px;
+  box-shadow: 0 7px 0 #1c1c1c;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  outline: none;
+  text-align: center;
+  transition: transform 0.15s ease;
+}
+
+.cs-item-card.is-active {
+  transform: scale(0.96);
+  box-shadow: 0 3px 0 #1c1c1c;
+}
+
+.cs-color-swatch {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 3px solid #1c1c1c;
+  box-shadow: 0 4px 0 #1c1c1c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.cs-swatch-emoji {
+  font-size: 34px;
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.25));
+}
+
+.cs-shape-wrap {
+  width: 74px;
+  height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.cs-shape-svg {
+  width: 70px;
+  height: 70px;
+}
+
+.cs-item-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 900;
+  color: #1c1c1c;
+}
+
+.cs-item-en {
+  background: #1c1c1c;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 2px 10px;
+  border-radius: 10px;
+}
+
+.cs-item-foot {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.cs-example-pill {
+  background: #ffffff;
+  border: 1.5px solid #1c1c1c;
+  border-radius: 10px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #1c1c1c;
+}
+
+.cs-speaker-icon {
+  font-size: 16px;
+  color: #1c1c1c;
+}
+
+/* Quiz Section */
+.cs-quiz-prompt-card {
+  background: #ffffff;
+  border: 3.5px solid #1c1c1c;
+  border-radius: 26px;
+  box-shadow: 0 7px 0 #1c1c1c;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+}
+
+.cs-quiz-step-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.cs-round-pill {
+  background: #FFF9C4;
+  border: 2px solid #1c1c1c;
+  border-radius: 14px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 900;
+  color: #1c1c1c;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cs-listen-btn {
+  background: #81D4FA;
+  border: 2px solid #1c1c1c;
+  border-radius: 14px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 900;
+  color: #1c1c1c;
+  box-shadow: 0 2px 0 #1c1c1c;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.cs-quiz-question {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 900;
+  color: #1c1c1c;
+  line-height: 1.4;
+}
+
+.cs-highlight-color {
+  border: 2px solid #1c1c1c;
+  border-radius: 12px;
+  padding: 2px 10px;
+  display: inline-block;
+}
+
+.cs-quiz-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.cs-option-card {
+  border: 3.5px solid #1c1c1c;
+  border-radius: 26px;
+  box-shadow: 0 7px 0 #1c1c1c;
+  padding: 22px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  position: relative;
+  outline: none;
+}
+
+.cs-option-card.opt-correct {
+  border-color: #2E7D32;
+  box-shadow: 0 0 0 3px #69F0AE, 0 7px 0 #1c1c1c;
+}
+
+.cs-option-card.opt-wrong {
+  border-color: #D32F2F;
+}
+
+.cs-opt-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #1c1c1c;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+.cs-opt-emoji {
+  font-size: 56px;
+  line-height: 1.1;
+}
+
+.cs-opt-name {
+  font-size: 16px;
+  font-weight: 900;
+  color: #1c1c1c;
+}
+
+.cs-opt-check {
+  background: #69F0AE;
+  border: 2px solid #1c1c1c;
+  border-radius: 12px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 900;
+  color: #1c1c1c;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Win Card */
+.cs-win-card {
+  background: #C8E6C9;
+  border: 3.5px solid #1c1c1c;
+  border-radius: 28px;
+  box-shadow: 0 8px 0 #1c1c1c;
+  padding: 28px 20px;
+  text-align: center;
+}
+
+.cs-win-emoji {
+  font-size: 54px;
+  margin-bottom: 10px;
+}
+
+.cs-win-card h2 {
+  margin: 0 0 8px 0;
+  font-size: 22px;
+  font-weight: 900;
+  color: #1c1c1c;
+}
+
+.cs-win-card p {
+  margin: 0 0 18px 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1c1c1c;
+}
+
+.cs-replay-btn {
+  background: #FFD54F;
+  border: 3px solid #1c1c1c;
+  border-radius: 18px;
+  padding: 12px 24px;
+  font-size: 15px;
+  font-weight: 900;
+  color: #1c1c1c;
+  box-shadow: 0 5px 0 #1c1c1c;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}

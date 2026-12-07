@@ -1,0 +1,51 @@
+.sound-toggle-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sound-pill-btn {
+  height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  border: 2.5px solid #1c1c1c;
+  border-radius: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  box-shadow: 0 3px 0 #1c1c1c;
+  cursor: pointer;
+  outline: none;
+  font-size: 19px;
+  color: #1c1c1c;
+  transition: background-color 0.2s ease, transform 0.12s ease;
+}
+
+.sound-pill-btn.sfx-btn.is-on {
+  background: #FFF9C4;
+}
+
+.sound-pill-btn.bgm-btn.is-on {
+  background: #FCE4EC;
+}
+
+.sound-pill-btn.is-off {
+  background: #ECEFF1;
+  color: #757575;
+}
+
+.sound-btn-label {
+  font-size: 11px;
+  font-weight: 900;
+  color: #1c1c1c;
+}
+
+@media (max-width: 420px) {
+  .sound-btn-label {
+    display: none;
+  }
+  .sound-pill-btn {
+    padding: 0 10px;
+  }
+}

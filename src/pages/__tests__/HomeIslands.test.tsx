@@ -4,7 +4,7 @@ import { IonApp } from '@ionic/react';
 import { IonReactRouter } from '@ionic/react-router';
 import Home from '../Home';
 
-test('renders all 7 floating islands with title and badges', () => {
+test('renders all 11 floating islands and daily missions card', () => {
   localStorage.setItem('Tadika_currentUser', 'mock_user');
   render(
     <IonApp>
@@ -20,4 +20,9 @@ test('renders all 7 floating islands with title and badges', () => {
   expect(screen.getByText(/Lembah Mewarnai/i)).toBeDefined();
   expect(screen.getByText(/Karnaval Kartu/i)).toBeDefined();
   expect(screen.getByText(/Kastil Bintang/i)).toBeDefined();
+  expect(screen.getByText(/Pulau Musik/i)).toBeDefined();
+  expect(screen.getByText(/Pulau Puzzle/i)).toBeDefined();
+  expect(screen.getByText(/Pulau Warna/i)).toBeDefined();
+  expect(screen.getByText(/Pulau Dongeng/i)).toBeDefined();
+  expect(screen.getByText(/Misi Harian/i)).toBeDefined();
 });
